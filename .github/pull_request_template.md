@@ -1,6 +1,6 @@
 ## What this pull request does
 
-Closes #
+Closes # (add the number of your issue. eg.#1)
 
 ## Checklist
 
