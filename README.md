@@ -1,7 +1,7 @@
 # My First Chatbot — Python for Databases
 
 EFREI I2 NEW 2026/2027 · Pair project · Python (standard modules seen in class + `os`, `re`)
-**Submission: Sun 6 Dec 2026, 23:59** on Moodle (code + .txt files + README.txt), aim for 20:00. **Defense: Mon 7 Dec 2026**, during the session.
+**Submission: Sat 5 Dec 2026 by 20:00** on Moodle (code + .txt files + README.txt). Sunday is free: Moodle closes Sun 6 Dec, 23:59, safety net only. **Defense: Mon 7 Dec 2026**, during the session.
 
 The program cleans 8 French presidential inauguration speeches, builds a TF-IDF matrix (one score per word and per speech), answers 5 questions about the corpus (Part I), then works as a chatbot: it turns a question into a TF-IDF vector, finds the most similar speech with cosine similarity, and answers with the first sentence of that speech containing the most important word of the question (Part II).
 
@@ -32,7 +32,7 @@ We work in **two independent halves**: the corpus side (speeches → numbers) an
 | Nancy | **Corpus side**: file list, president names, cleaning into `cleaned/`; TF, IDF, TF-IDF matrix, transpose; features 3, 4, 5; `QUESTION_STARTERS` + `refine_answer` | `cleaning.py`, `tfidf.py`, `features.py` (3-5), `chatbot.py` (refine) | Audrey | #1, #2, #3 |
 | Audrey | **Question side**: question tokens, question vector, dot product, norm, cosine, best speech, answer sentence; features 1, 2; both menus | `chatbot.py`, `features.py` (1-2), `main.py` | Nancy | #4, #5, #6 |
 
-Each half has text work **and** maths work. **Checking:** Audrey checks all of Nancy's pull requests, Nancy checks all of Audrey's. That's how each of us learns the other half: we must both be able to explain the whole program at the defense. Together: README.txt, submission and defense prep (#7). Bonus only if everything works (#8).
+Each half has text work **and** maths work. **Checking:** Audrey checks all of Nancy's pull requests, Nancy checks all of Audrey's. That's how each of us learns the other half: we must both be able to explain the whole program at the defense. Together on Saturday: review, connection, README.txt, submission (#7). Bonus only if your half is done before Friday evening (#8).
 
 ---
 
@@ -117,7 +117,7 @@ Almost nobody: the two halves are independent until Saturday.
 | `matrix`, `vocabulary`, `idf_scores`, `files_names` | Nancy | Audrey (features 1, 2, question vector, best speech) | `tests/worked_example.py` | Thu 3 Dec |
 | `refine_answer` | Nancy | Audrey (final menu) | the raw answer | Fri 4 Dec |
 
-**Both halves finished Friday 4 Dec evening.** Saturday: review and merge, then plug the real matrix in place of the test values. Code frozen **Sun 6 Dec, 18:00**, submitted on Moodle by 20:00 (deadline 23:59).
+**Both halves finished Friday 4 Dec evening.** Saturday 5 Dec: morning review and merge, midday plug the real matrix in place of the test values and test, afternoon README.txt, evening full test on a fresh clone and **submission on Moodle by 20:00**. Sunday is free.
 
 ---
 
@@ -176,7 +176,7 @@ vector = question_tfidf_vector(question_words, VOCABULARY, IDF_SCORES)
 print([round(x, 3) for x in vector] == EXPECTED_QUESTION_VECTOR)   # must print True
 ```
 
-**On Saturday**, replace the import with the real call, nothing else changes:
+**On Saturday midday**, replace the import with the real call, nothing else changes:
 
 ```python
 matrix, vocabulary, files_names = tfidf_matrix(CLEANED_DIR)
