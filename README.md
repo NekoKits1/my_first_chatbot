@@ -1,7 +1,7 @@
 # My First Chatbot — Python for Databases
 
 EFREI I2 NEW 2026/2027 · Pair project · Python (standard modules seen in class + `os`, `re`)
-**Deadline and defense: Mon 7 Dec 2026** — code + .txt files + README.txt on Moodle before the session, defense during the session.
+**Submission: Sat 5 Dec 2026 by 20:00** on Moodle (code + .txt files + README.txt). Sunday is free: Moodle closes Sun 6 Dec, 23:59, safety net only. **Defense: Mon 7 Dec 2026**, during the session.
 
 The program cleans 8 French presidential inauguration speeches, builds a TF-IDF matrix (one score per word and per speech), answers 5 questions about the corpus (Part I), then works as a chatbot: it turns a question into a TF-IDF vector, finds the most similar speech with cosine similarity, and answers with the first sentence of that speech containing the most important word of the question (Part II).
 
@@ -25,12 +25,14 @@ No installation needed: Python 3.10+ only. Run it from the repo root, next to `s
 
 ## 2. Team
 
+We work in **two independent halves**: the corpus side (speeches → numbers) and the question side (question → answer). They only meet through 4 shared names (`matrix`, `vocabulary`, `idf_scores`, `files_names`). Until Saturday, the question side uses the test values of `tests/worked_example.py` instead of the real matrix (section 8).
+
 | Member | Codes | Files | Checked by | Issues |
 |---|---|---|---|---|
-| Nancy | File list, president names, cleaning into `cleaned/`; features 3, 4, 5; question tokens, answer sentence, polished answer | `cleaning.py`, `features.py` (3-5), `chatbot.py` (text side) | Audrey | #1, #3, #5 |
-| Audrey | TF, IDF, transpose, TF-IDF matrix; features 1, 2; question vector, cosine similarity, best speech; both menus | `tfidf.py`, `features.py` (1-2), `chatbot.py` (maths side), `main.py` | Nancy | #2, #4, #6 |
+| Nancy | **Corpus side**: file list, president names, cleaning into `cleaned/`; TF, IDF, TF-IDF matrix, transpose; features 3, 4, 5; `QUESTION_STARTERS` + `refine_answer` | `cleaning.py`, `tfidf.py`, `features.py` (3-5), `chatbot.py` (refine) | Audrey | #1, #2, #3 |
+| Audrey | **Question side**: question tokens, question vector, dot product, norm, cosine, best speech, answer sentence; features 1, 2; both menus | `chatbot.py`, `features.py` (1-2), `main.py` | Nancy | #4, #5, #6 |
 
-**Checking:** Audrey checks Nancy's pull requests, Nancy checks Audrey's. Both of us write the README.txt for Moodle and prepare the defense (#7). Bonus only if Part II works (#8).
+Each half has text work **and** maths work. **Checking:** Audrey checks all of Nancy's pull requests, Nancy checks all of Audrey's. That's how each of us learns the other half: we must both be able to explain the whole program at the defense. Together on Saturday: review, connection, README.txt, submission (#7). Bonus only if your half is done before Friday evening (#8).
 
 ---
 
@@ -38,14 +40,14 @@ No installation needed: Python 3.10+ only. Run it from the repo root, next to `s
 
 ```
 my_first_chatbot/
-├── main.py          → the menus: temporary Part I menu, then the final 2-option menu (Audrey)
+├── main.py          → the menus: Part I menu, then the final 2-option menu with the chatbot loop (Audrey)
 ├── cleaning.py      → file list, president names and first names, lowercase + punctuation into cleaned/ (Nancy)
-├── tfidf.py         → word counts (TF), IDF, transpose, TF-IDF matrix (Audrey)
-├── features.py      → Part I features: 1-2 (Audrey), 3-5 with the French stop words (Nancy)
-├── chatbot.py       → Part II: question tokens + answer sentence (Nancy), question vector + similarity (Audrey)
+├── tfidf.py         → word counts (TF), IDF, TF-IDF matrix, transpose (Nancy)
+├── features.py      → Part I features: 1-2 on the matrix (Audrey), 3-5 with the French stop words (Nancy)
+├── chatbot.py       → Part II: question tokens, question vector, similarity, answer sentence (Audrey), polished answer (Nancy)
 ├── speeches/        → the 8 speeches given by the teacher (never modify)
 ├── cleaned/         → created by cleaning.py when the program runs (ignored by Git)
-├── tests/           → the 3 tiny texts of the worked example (Google Doc, section 4)
+├── tests/           → the 3 tiny texts of the worked example + worked_example.py, their expected results (section 8)
 └── .github/         → CI and pull request template
 ```
 
@@ -107,18 +109,15 @@ Each file starts with a short comment: who codes it, its issue, and the function
 
 ## 5. Who waits for whom
 
-Nobody has to wait to start: if what you need isn't merged yet, test on the 3 files of `tests/` or type the worked-example values (Google Doc, section 4) by hand, then replace them with the real call once it is on `main`.
+Almost nobody: the two halves are independent until Saturday.
 
 | What | Made by | Needed by | Until it is merged, use | Merge by |
 |---|---|---|---|---|
-| `cleaned/` (`lowercase_files`, `clean_punctuation_files`) | Nancy | Audrey (`compute_idf`, `tfidf_matrix`) | the files of `tests/` | Tue 1 Dec |
-| `count_words`, `tfidf_matrix` | Audrey | Nancy (features 3, 4, 5) | the counts of the worked example | Wed 2 Dec |
-| `tokenize_question`, `words_in_corpus` | Nancy | Audrey (`question_tfidf_vector`) | a list of words typed by hand | Wed 2 Dec |
-| features 3, 4, 5 | Nancy | Audrey (Part I menu) | the menu with features 1, 2 only | Thu 3 Dec |
-| `most_relevant_document` | Audrey | Nancy (`generate_answer`) | a fixed file name and word | Sat 5 Dec, 12:00 |
-| `refine_answer` | Nancy | Audrey (final menu) | the raw answer | Sat 5 Dec, 15:00 |
+| `remove_punctuation` | Nancy | Audrey (`tokenize_question` must clean questions like the speeches) | `question.lower().split()` | Wed 2 Dec |
+| `matrix`, `vocabulary`, `idf_scores`, `files_names` | Nancy | Audrey (features 1, 2, question vector, best speech) | `tests/worked_example.py` | Thu 3 Dec |
+| `refine_answer` | Nancy | Audrey (final menu) | the raw answer | Fri 4 Dec |
 
-**Merge order:** `cleaning.py` → `tfidf.py` → `features.py` → `chatbot.py` → `main.py`. Code frozen **Sun 6 Dec, 18:00**.
+**Both halves finished Friday 4 Dec evening.** Saturday 5 Dec: morning review and merge, midday plug the real matrix in place of the test values and test, afternoon README.txt, evening full test on a fresh clone and **submission on Moodle by 20:00**. Sunday is free.
 
 ---
 
@@ -139,7 +138,7 @@ Nobody has to wait to start: if what you need isn't merged yet, test on the 3 fi
 ## 7. How we work with Git
 
 - `main` always works and is protected: code arrives only through a **pull request approved by the other member**, with the CI passing.
-- One short branch per task, from the latest `main`, named `firstname/task`: `nancy/cleaning`, `audrey/idf`. Deleted after merge.
+- One short branch per task, from the latest `main`, named `firstname/task`: `nancy/cleaning`, `audrey/question-vector`. Deleted after merge.
 - Commit messages: `type(file): what changed` — `feat(tfidf): compute idf`, `fix(cleaning): keep accents`, `test: add worked example check`.
 
 **For each task**
@@ -156,6 +155,36 @@ Nobody has to wait to start: if what you need isn't merged yet, test on the 3 fi
 
 ## 8. Tests
 
-- `tests/` holds the 3 tiny texts of the worked example: D1 "The nation loves the climate.", D2 "The nation is strong.", D3 "The climate is changing."
-- Expected results (IDF, TF-IDF matrix, cosine similarities, final answer) are in the Google Doc, section 4. Your functions must give the same numbers (rounded to 3 decimals).
-- On the real corpus, the vocabulary must have about **1,681 words**. A very different number means the cleaning has a problem.
+### The 3 tiny texts
+
+`tests/d1.txt` "The nation loves the climate.", `tests/d2.txt` "The nation is strong.", `tests/d3.txt` "The climate is changing." Small enough to check every number by hand (Google Doc, section 4).
+
+### `tests/worked_example.py`: the expected results, ready to import
+
+**What it is.** The results of the worked example written as Python data: the file names, the vocabulary, the IDF scores, the TF-IDF matrix (words × files and files × words), the question, its tokens, its vector, the similarities, the best file, the answer sentence and the polished answer. It contains **no functions and no project code**, only values.
+
+**What it is for.**
+1. **Working without waiting.** The question side (Audrey) imports `MATRIX`, `VOCABULARY`, `IDF_SCORES`, `FILES_NAMES` and uses them as if they came from `tfidf_matrix()` and `compute_idf()`. The names and formats are exactly the shared ones of section 4.
+2. **Checking your code.** Each `EXPECTED_...` value is what one of our functions must return on `tests/`. Run your function, round to 3 decimals, compare.
+
+**How to use it** (from the repo root):
+
+```python
+from tests.worked_example import MATRIX, VOCABULARY, IDF_SCORES, FILES_NAMES, EXPECTED_QUESTION_VECTOR
+
+vector = question_tfidf_vector(question_words, VOCABULARY, IDF_SCORES)
+print([round(x, 3) for x in vector] == EXPECTED_QUESTION_VECTOR)   # must print True
+```
+
+**On Saturday midday**, replace the import with the real call, nothing else changes:
+
+```python
+matrix, vocabulary, files_names = tfidf_matrix(CLEANED_DIR)
+idf_scores = compute_idf(CLEANED_DIR)
+```
+
+⚠️ Never edit the values to make a test pass: if your result differs, the bug is in the code. And never submit code that still imports `tests.worked_example` in `main.py`.
+
+### Real corpus
+
+The vocabulary must have about **1,681 words**. A very different number means the cleaning has a problem.
