@@ -90,4 +90,5 @@ def climate_ecology(cleaned_dir):
     return result
 
 # Quels présidents parlent de climat, écologie ou les deux
-print(climate_ecology("./cleaned"))
+if __name__ == "__main__":
+    print(climate_ecology("./cleaned"))
