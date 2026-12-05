@@ -89,7 +89,7 @@ def lowercase_files(speeches_dir, cleaned_dir):
 def remove_punctuation(text):
     """Remove punctuation, replace apostrophes and hyphens with spaces."""
     text = text.replace("'", " ")
-    text = text.replace("'", " ")
+    text = text.replace("’", " ")
     text = text.replace("-", " ")
     result = ""
     for char in text:
