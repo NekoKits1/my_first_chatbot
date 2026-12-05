@@ -89,6 +89,37 @@ def climate_ecology(cleaned_dir):
             result[name] = "ecology"
     return result
 
+
+#~~~Audrey's features 1,2
+#identify the least importants words in a speech. [least important in the case where for all speeches, the TF-IDF = 0]
+def least_important_words(matrix, vocabulary):
+    """Return the words whose TF-IDF is 0 in every file (feature 1)."""
+    words = []
+    for i in range(len(vocabulary)):
+        if all(score == 0 for score in matrix[i]):   # the whole row is 0 → word present in every speech
+            words.append(vocabulary[i])
+    return words
+
+def highest_tfidf_words(matrix, vocabulary):
+    """Return the word(s) with the highest TF-IDF score in the corpus (feature 2)."""
+    highest = 0
+    for row in matrix:  # 1st pass: the biggest number of the whole matrix
+        if max(row) > highest:
+            highest = max(row)
+    words = []
+    for i in range(len(vocabulary)): # 2nd pass: every word that reaches it (ties included)
+        if max(matrix[i]) == highest:
+            words.append(vocabulary[i])
+    return words
+
 # Quels présidents parlent de climat, écologie ou les deux
 if __name__ == "__main__":
     print(climate_ecology("./cleaned"))
+
+#~~~Audrey's features 1,2
+    from cleaning import CLEANED_DIR
+    from tfidf import tfidf_matrix
+
+    matrix, vocabulary, files_names = tfidf_matrix(CLEANED_DIR)
+    print("feature 1,  the least important words :", least_important_words(matrix, vocabulary))  # 32 words: a, aux, ce, dans, de, ...
+    print("feature 2, the most important(s) word(s): ", highest_tfidf_words(matrix, vocabulary))  # ['doit']
