@@ -47,8 +47,6 @@ def refine_answer(question, answer):
     return answer
 
 
-print(refine_answer("Comment protéger le climat ?", "Et je songe bien sûr à François Hollande"))
-print(refine_answer("Peux tu me parler du climat ?", "Et je songe bien sûr à François Hollande"))
 
 #-----AUDREY's part------
 
@@ -150,6 +148,9 @@ def generate_answer(word,speech_path):
 
 
 if __name__ == "__main__":
+    # ---- refine_answer (Nancy) ----
+    print(refine_answer("Comment protéger le climat ?", "Et je songe bien sûr à François Hollande"))
+    print(refine_answer("Peux tu me parler du climat ?", "Et je songe bien sûr à François Hollande"))
     # ===================== 1. WORKED EXAMPLE (3 tiny texts) =====================
     # from tests.worked_example import (QUESTION, VOCABULARY, IDF_SCORES, DOC_MATRIX, FILES_NAMES,
     #                                   EXPECTED_TOKENS, EXPECTED_WORDS_IN_CORPUS,
