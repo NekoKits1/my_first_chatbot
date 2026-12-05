@@ -98,10 +98,15 @@ Each file starts with a short comment: who codes it, its issue, and the function
 | `dot_product(a, b)`, `vector_norm(a)` | `float` | `chatbot.py` |
 | `cosine_similarity(a, b)` | `float` (0 if a norm is 0) | `chatbot.py` |
 | `most_relevant_document(doc_matrix, question_vector, files_names)` | file name in `cleaned/` | `chatbot.py` |
+| `question_key_word(question_vector, doc_vector, vocabulary)` | the question word with the highest TF-IDF **among the words present in the chosen speech** (improvement of the brief's rule) | `chatbot.py` |
 | `speech_file_for(cleaned_name)` | path of the same file in `speeches/` | `chatbot.py` |
 | `generate_answer(word, speech_path)` | first sentence (between two full stops) containing the word | `chatbot.py` |
 | `refine_answer(question, answer)` | polished answer | `chatbot.py` |
-| `part1_menu()`, `main()` | — (menus) | `main.py` |
+| `prepare_corpus()` | `matrix, vocabulary, files_names, idf_scores, doc_matrix` (built once at startup) | `main.py` |
+| `part1_menu(matrix, vocabulary, files_names)` | — (Part I menu) | `main.py` |
+| `answer_question(question, vocabulary, files_names, idf_scores, doc_matrix)` | the polished answer, or "Je ne sais pas…" | `main.py` |
+| `chatbot_mode(vocabulary, files_names, idf_scores, doc_matrix)` | — (question loop, `quit` to leave) | `main.py` |
+| `main()` | — (main menu: Part I / chatbot / quit) | `main.py` |
 
 **Rule:** computing functions **return** their result; only the `display_…` functions and the menus print. Need a new shared function or name? Tell the other person first, then add it here.
 
