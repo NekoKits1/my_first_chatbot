@@ -5,12 +5,22 @@
 # Nancy: QUESTION_STARTERS, refine_answer
 # Until Nancy's matrix is merged, use the values of tests/worked_example.py
 
+import re
+import math
+import os
+
+
+from cleaning import SPEECHES_DIR
+
 # Dictionnaire des formules d'introduction selon le début de la question
 QUESTION_STARTERS = {
     "comment": "Après analyse du texte, ",
     "pourquoi": "Parce que, ",
+    "peux-tu": "Oui, bien sûr ! ",
     "peux tu": "Oui, bien sûr ! ",
     "pouvez vous": "Oui, bien sûr ! ",
+    "pouvez-vous": "Oui, bien sûr ! ",
+    "est-ce que": "D'après les textes, ",
     "est ce que": "D'après les textes, ",
     "qui": "D'après les textes, ",
     "quand": "D'après les textes, ",
@@ -149,7 +159,7 @@ def generate_answer(word,speech_path):
 
 
 
-if __name__ == "__main__":
+#if __name__ == "__main__":
     # ===================== 1. WORKED EXAMPLE (3 tiny texts) =====================
     # from tests.worked_example import (QUESTION, VOCABULARY, IDF_SCORES, DOC_MATRIX, FILES_NAMES,
     #                                   EXPECTED_TOKENS, EXPECTED_WORDS_IN_CORPUS,
@@ -175,34 +185,34 @@ if __name__ == "__main__":
     # print("key word      ", question_key_word(vector, best_row, VOCABULARY) == EXPECTED_KEY_WORD)  # True
 
     # ===================== 2. REAL SPEECHES (Nancy's functions) =====================
-    from cleaning import SPEECHES_DIR, CLEANED_DIR, lowercase_files, clean_punctuation_files
-    from tfidf import tfidf_matrix, compute_idf, transpose
-    print("\n===== REAL SPEECHES =====")
-    lowercase_files(SPEECHES_DIR, CLEANED_DIR)
-    clean_punctuation_files(CLEANED_DIR)
-    matrix, vocabulary, files_names = tfidf_matrix(CLEANED_DIR)
-    idf_scores = compute_idf(CLEANED_DIR)
-    doc_matrix = transpose(matrix)
-    print("vocabulary size", len(vocabulary))                                           # 1665
-
-    question = "Comment une nation peut-elle prendre soin du climat ?"
-    tokens = tokenize_question(question)
-    print("in corpus     ", words_in_corpus(tokens, vocabulary))
-    # ['comment', 'une', 'nation', 'peut', 'elle', 'prendre', 'du', 'climat']
-
-    real_vector = question_tfidf_vector(tokens, vocabulary, idf_scores)
-    for name, row in zip(files_names, doc_matrix):
-        print("   ", name, round(cosine_similarity(row, real_vector), 3))
-    # Chirac1 0.008, Chirac2 0.01, Giscard dEstaing 0.0, Hollande 0.008,
-    # Macron 0.059, Mitterrand1 0.007, Mitterrand2 0.023, Sarkozy 0.044
-
-    best_file = most_relevant_document(doc_matrix, real_vector, files_names)
-    print("best file     ", best_file)                                                  # Nomination_Macron.txt
-    best_row = doc_matrix[files_names.index(best_file)]
-    print("key word      ", question_key_word(real_vector, best_row, vocabulary))       # climat
-
-    key = question_key_word(real_vector, best_row, vocabulary)
-    print("speech path   ", speech_file_for(best_file))      # ./speeches/Nomination_Macron.txt
-    print("answer        ", generate_answer(key, speech_file_for(best_file)))
-    # Et je songe bien sûr à François Hollande, faisant oeuvre de précurseur avec l'Accord de Paris
-    # sur le climat et protégeant les Français dans un monde frappé par le terrorisme.
+    # from cleaning import SPEECHES_DIR, CLEANED_DIR, lowercase_files, clean_punctuation_files
+    # from tfidf import tfidf_matrix, compute_idf, transpose
+    # print("\n===== REAL SPEECHES =====")
+    # lowercase_files(SPEECHES_DIR, CLEANED_DIR)
+    # clean_punctuation_files(CLEANED_DIR)
+    # matrix, vocabulary, files_names = tfidf_matrix(CLEANED_DIR)
+    # idf_scores = compute_idf(CLEANED_DIR)
+    # doc_matrix = transpose(matrix)
+    # print("vocabulary size", len(vocabulary))                                           # 1665
+    #
+    # question = "Comment une nation peut-elle prendre soin du climat ?"
+    # tokens = tokenize_question(question)
+    # print("in corpus     ", words_in_corpus(tokens, vocabulary))
+    # # ['comment', 'une', 'nation', 'peut', 'elle', 'prendre', 'du', 'climat']
+    #
+    # real_vector = question_tfidf_vector(tokens, vocabulary, idf_scores)
+    # for name, row in zip(files_names, doc_matrix):
+    #     print("   ", name, round(cosine_similarity(row, real_vector), 3))
+    # # Chirac1 0.008, Chirac2 0.01, Giscard dEstaing 0.0, Hollande 0.008,
+    # # Macron 0.059, Mitterrand1 0.007, Mitterrand2 0.023, Sarkozy 0.044
+    #
+    # best_file = most_relevant_document(doc_matrix, real_vector, files_names)
+    # print("best file     ", best_file)                                                  # Nomination_Macron.txt
+    # best_row = doc_matrix[files_names.index(best_file)]
+    # print("key word      ", question_key_word(real_vector, best_row, vocabulary))       # climat
+    #
+    # key = question_key_word(real_vector, best_row, vocabulary)
+    # print("speech path   ", speech_file_for(best_file))      # ./speeches/Nomination_Macron.txt
+    # print("answer        ", generate_answer(key, speech_file_for(best_file)))
+    # # Et je songe bien sûr à François Hollande, faisant oeuvre de précurseur avec l'Accord de Paris
+    # # sur le climat et protégeant les Français dans un monde frappé par le terrorisme.
