@@ -9,7 +9,6 @@ import re
 import math
 import os
 
-from spacy.lang.am.examples import sentences
 
 from cleaning import SPEECHES_DIR
 
