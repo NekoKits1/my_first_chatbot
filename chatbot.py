@@ -5,6 +5,12 @@
 # Nancy: QUESTION_STARTERS, refine_answer
 # Until Nancy's matrix is merged, use the values of tests/worked_example.py
 
+import re
+import math
+import os
+
+from cleaning import SPEECHES_DIR
+
 # Dictionnaire des formules d'introduction selon le début de la question
 QUESTION_STARTERS = {
     "comment": "Après analyse du texte, ",
