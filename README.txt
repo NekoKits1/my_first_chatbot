@@ -63,7 +63,7 @@ my_first_chatbot/
 |                    punctuation. Created again by main.py at each launch.
 |
 |-- tests/           3 tiny texts and their expected results, used to check
-|                    our functions while we were coding.
+|                    our functions. Run "python chatbot.py" to see the check.
 |
 `-- README.txt       This file.
 
@@ -119,7 +119,8 @@ Type the number of your choice and press Enter. Type 0 to quit.
        Result: Macron talked about climate; Hollande and Sarkozy about
        ecology; nobody about both.
 
-    0. Back to the main menu
+    0. Quit
+       Says goodbye and goes back to the main menu.
 
 After each answer, press Enter to come back to the menu.
 

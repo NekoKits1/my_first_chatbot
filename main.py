@@ -1,26 +1,26 @@
 # main.py
 # Owner: Audrey (issue #6) - checked by Nancy
-# Shared names: part1_menu, main
+# Shared names: prepare_corpus, part1_menu, answer_question, chatbot_mode, main
 # Run from the repo root: python main.py
 
-#we import all the function we made so far
+#we import all the functions we made so far
 from cleaning import (SPEECHES_DIR, CLEANED_DIR, display_presidents,
                       lowercase_files, clean_punctuation_files)
 from tfidf import tfidf_matrix, compute_idf, transpose
 from features import (least_important_words, highest_tfidf_words,
                       chirac_top_words, nation_mentions, climate_ecology)
 from chatbot import (tokenize_question, words_in_corpus, question_tfidf_vector,
-                     most_relevant_document, question_key_word, speech_file_for, generate_answer,refine_answer)
+                     most_relevant_document, question_key_word, speech_file_for, generate_answer, refine_answer)
 
 
 def prepare_corpus():
     """Clean the speeches and build everything the menus need (done once, at startup)."""
     print("Preparing the speeches, please wait...")
-    lowercase_files(SPEECHES_DIR, CLEANED_DIR) # cleaned/ in lowercase
-    clean_punctuation_files(CLEANED_DIR) # punctuation removed
+    lowercase_files(SPEECHES_DIR, CLEANED_DIR)  # cleaned/ in lowercase
+    clean_punctuation_files(CLEANED_DIR)  # punctuation removed
     matrix, vocabulary, files_names = tfidf_matrix(CLEANED_DIR)
-    idf_scores = compute_idf(CLEANED_DIR) # IDF of each word
-    doc_matrix = transpose(matrix) # one row per speech, for the chatbot
+    idf_scores = compute_idf(CLEANED_DIR)  # IDF of each word
+    doc_matrix = transpose(matrix)  # one row per speech, for the chatbot
     print("Ready!\n")
     return matrix, vocabulary, files_names, idf_scores, doc_matrix
 
@@ -57,7 +57,7 @@ def print_wrapped(text, width=70):
     """Print a long text on several lines of at most 'width' characters."""
     line = ""
     for word in text.split():
-        if len(line) + len(word) + 1 > width: # the word doesn't fit: print the line, start a new one
+        if len(line) + len(word) + 1 > width:  # the word doesn't fit: print the line, start a new one
             print(line)
             line = word
         elif line == "":
@@ -140,7 +140,7 @@ def part1_menu(matrix, vocabulary, files_names):
 
         pause()
 
-#what the Bot will answer, according to the question. we just reuse our previious function in "chatbot.py"
+#what the Bot will answer, according to the question. we just reuse our previous functions of "chatbot.py"
 def answer_question(question, vocabulary, files_names, idf_scores, doc_matrix):
     """Return the chatbot's polished answer to one question."""
     tokens = tokenize_question(question)                                   # 1. clean the question
@@ -155,7 +155,7 @@ def answer_question(question, vocabulary, files_names, idf_scores, doc_matrix):
         return refine_answer(question, "I don't know")
 
     answer = generate_answer(key_word, speech_file_for(best_file))         # 6. the sentence
-    if answer == "":
+    if answer == "I don't know":                                          # no sentence found
         return refine_answer(question, "I don't know")
     return refine_answer(question, answer)                                 # 7. polish it
 
