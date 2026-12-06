@@ -2,7 +2,7 @@
                                MY FIRST CHATBOT
 ==============================================================================
 
-EFREI Paris - I2 NEW - Python for Databases - 2026-2027
+Pair project by Nancy NOUBOU and Audrey Kitio
 Pair project by Nancy and Audrey Kitio
 Teacher: Ibtihel Ben Ltaifa
 
