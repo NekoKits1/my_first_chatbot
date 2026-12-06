@@ -2,7 +2,7 @@
 # Owners: Audrey = features 1, 2 (issue #5) / Nancy = features 3, 4, 5 (issue #3)
 # Shared names: least_important_words, highest_tfidf_words (Audrey),
 #   STOP_WORDS (French), chirac_top_words, nation_mentions, climate_ecology (Nancy)
-# Until Nancy's matrix is merged, features 1, 2 use the values of tests/worked_example.py
+# Test: python features.py (prints features 1, 2 and 5 on the real speeches; needs cleaned/)
 
 import os
 from cleaning import list_of_files, extract_president_name
@@ -91,7 +91,7 @@ def climate_ecology(cleaned_dir):
 
 
 #~~~Audrey's features 1,2
-#identify the least importants words in a speech. [least important in the case where for all speeches, the TF-IDF = 0]
+#identify the least important words of the corpus. [least important in the case where for all speeches, the TF-IDF = 0]
 def least_important_words(matrix, vocabulary):
     """Return the words whose TF-IDF is 0 in every file (feature 1)."""
     words = []
@@ -107,7 +107,7 @@ def highest_tfidf_words(matrix, vocabulary):
         if max(row) > highest:
             highest = max(row)
     words = []
-    for i in range(len(vocabulary)): # 2nd pass: every word that reaches it (ties included)
+    for i in range(len(vocabulary)):  # 2nd pass: every word that reaches it (ties included)
         if max(matrix[i]) == highest:
             words.append(vocabulary[i])
     return words
@@ -116,7 +116,7 @@ def highest_tfidf_words(matrix, vocabulary):
 if __name__ == "__main__":
     print(climate_ecology("./cleaned"))
 
-#~~~Audrey's features 1,2
+    # Audrey's features 1, 2
     from cleaning import CLEANED_DIR
     from tfidf import tfidf_matrix
 
